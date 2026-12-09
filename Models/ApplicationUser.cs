@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Identity;
+using System.ComponentModel.DataAnnotations;
 
-
+// Used for Administrator and CaseWorker accounts.
 namespace HomelessResourceManagement.Models
 {
     public class ApplicationUser : IdentityUser
