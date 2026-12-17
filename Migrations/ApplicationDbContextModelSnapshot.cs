@@ -17,7 +17,7 @@ namespace HomelessResourceManagement.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.4")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -99,6 +99,222 @@ namespace HomelessResourceManagement.Migrations
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
                     b.ToTable("AspNetUsers", (string)null);
+                });
+
+            modelBuilder.Entity("HomelessResourceManagement.Models.Appointment", b =>
+                {
+                    b.Property<int>("AppointmentId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AppointmentId"));
+
+                    b.Property<DateTime>("AppointmentDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("CaseRecordId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("Location")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("AppointmentId");
+
+                    b.HasIndex("CaseRecordId");
+
+                    b.ToTable("Appointments");
+                });
+
+            modelBuilder.Entity("HomelessResourceManagement.Models.CaseNote", b =>
+                {
+                    b.Property<int>("CaseNoteId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CaseNoteId"));
+
+                    b.Property<int>("CaseRecordId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CreatedByUserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("NoteContent")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)");
+
+                    b.HasKey("CaseNoteId");
+
+                    b.HasIndex("CaseRecordId");
+
+                    b.HasIndex("CreatedByUserId");
+
+                    b.ToTable("CaseNotes");
+                });
+
+            modelBuilder.Entity("HomelessResourceManagement.Models.CaseRecord", b =>
+                {
+                    b.Property<int>("CaseRecordId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CaseRecordId"));
+
+                    b.Property<string>("AssignedCaseWorkerId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("CaseTitle")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<int>("ClientId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime?>("DateClosed")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime>("DateOpened")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("Priority")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("CaseRecordId");
+
+                    b.HasIndex("AssignedCaseWorkerId");
+
+                    b.HasIndex("ClientId");
+
+                    b.ToTable("CaseRecords");
+                });
+
+            modelBuilder.Entity("HomelessResourceManagement.Models.Client", b =>
+                {
+                    b.Property<int>("ClientId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ClientId"));
+
+                    b.Property<DateTime>("DateCreated")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Email")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("FirstName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("LastName")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("ClientId");
+
+                    b.ToTable("Clients");
+                });
+
+            modelBuilder.Entity("HomelessResourceManagement.Models.Resource", b =>
+                {
+                    b.Property<int>("ResourceId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ResourceId"));
+
+                    b.Property<string>("Address")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Description")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ResourceName")
+                        .IsRequired()
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("ResourceType")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.HasKey("ResourceId");
+
+                    b.ToTable("Resources");
+                });
+
+            modelBuilder.Entity("HomelessResourceManagement.Models.ResourceReferral", b =>
+                {
+                    b.Property<int>("ResourceReferralId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ResourceReferralId"));
+
+                    b.Property<int>("CaseRecordId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("ReferralDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("ResourceId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("ResourceReferralId");
+
+                    b.HasIndex("CaseRecordId");
+
+                    b.HasIndex("ResourceId");
+
+                    b.ToTable("ResourceReferrals");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -234,6 +450,72 @@ namespace HomelessResourceManagement.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("HomelessResourceManagement.Models.Appointment", b =>
+                {
+                    b.HasOne("HomelessResourceManagement.Models.CaseRecord", "CaseRecord")
+                        .WithMany("Appointments")
+                        .HasForeignKey("CaseRecordId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CaseRecord");
+                });
+
+            modelBuilder.Entity("HomelessResourceManagement.Models.CaseNote", b =>
+                {
+                    b.HasOne("HomelessResourceManagement.Models.CaseRecord", "CaseRecord")
+                        .WithMany("CaseNotes")
+                        .HasForeignKey("CaseRecordId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("HomelessResourceManagement.Models.ApplicationUser", "CreatedByUser")
+                        .WithMany()
+                        .HasForeignKey("CreatedByUserId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.Navigation("CaseRecord");
+
+                    b.Navigation("CreatedByUser");
+                });
+
+            modelBuilder.Entity("HomelessResourceManagement.Models.CaseRecord", b =>
+                {
+                    b.HasOne("HomelessResourceManagement.Models.ApplicationUser", "AssignedCaseworker")
+                        .WithMany()
+                        .HasForeignKey("AssignedCaseWorkerId")
+                        .OnDelete(DeleteBehavior.SetNull);
+
+                    b.HasOne("HomelessResourceManagement.Models.Client", "Client")
+                        .WithMany("CaseRecords")
+                        .HasForeignKey("ClientId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AssignedCaseworker");
+
+                    b.Navigation("Client");
+                });
+
+            modelBuilder.Entity("HomelessResourceManagement.Models.ResourceReferral", b =>
+                {
+                    b.HasOne("HomelessResourceManagement.Models.CaseRecord", "CaseRecord")
+                        .WithMany("ResourceReferals")
+                        .HasForeignKey("CaseRecordId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("HomelessResourceManagement.Models.Resource", "Resource")
+                        .WithMany("ResourceReferrals")
+                        .HasForeignKey("ResourceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("CaseRecord");
+
+                    b.Navigation("Resource");
+                });
+
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
                 {
                     b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
@@ -283,6 +565,25 @@ namespace HomelessResourceManagement.Migrations
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("HomelessResourceManagement.Models.CaseRecord", b =>
+                {
+                    b.Navigation("Appointments");
+
+                    b.Navigation("CaseNotes");
+
+                    b.Navigation("ResourceReferals");
+                });
+
+            modelBuilder.Entity("HomelessResourceManagement.Models.Client", b =>
+                {
+                    b.Navigation("CaseRecords");
+                });
+
+            modelBuilder.Entity("HomelessResourceManagement.Models.Resource", b =>
+                {
+                    b.Navigation("ResourceReferrals");
                 });
 #pragma warning restore 612, 618
         }
