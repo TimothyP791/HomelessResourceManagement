@@ -26,6 +26,7 @@ builder.Services.AddIdentity<ApplicationUser, IdentityRole>(options =>
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();
+await IdentityRoleSeeder.SeedRoleAsnyc(app.Services); // Seed roles on application startup
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
