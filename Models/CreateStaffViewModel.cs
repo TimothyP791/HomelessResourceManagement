@@ -27,4 +27,4 @@ namespace HomelessResourceManagement.Models
         [Compare("Password", ErrorMessage = "Passwords do not match.")]
         public string ConfirmPassword { get; set; } = string.Empty;
     }
-} // Warning Creat Administrator Account first so that you can create staff accounts. 12/28/26
+} 

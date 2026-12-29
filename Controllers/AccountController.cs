@@ -147,6 +147,76 @@ namespace HomelessResourceManagement.Controllers
 
             return View(model);
         }
+        /* Administrator setup actions UserName:TimP77@gmail.com, Password: Dragonball07!
+        [HttpGet]
+        [AllowAnonymous]
+        public async Task<IActionResult> SetupAdministrator()
+        {
+            var admins = await _userManager.GetUsersInRoleAsync(
+                "Administrator");
+
+            if (admins.Count > 0) //If there are already administrators, return a 404 Not Found response
+            {
+                return NotFound();
+            }
+            return View();
+        }
+
+        [HttpPost]
+        [AllowAnonymous]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> SetupAdministrator(
+            AdministratorSetupViewModel model)
+        {
+            var admins = await _userManager.GetUsersInRoleAsync(
+                "Administrator");
+
+            if (admins.Count > 0)
+            {
+                return NotFound();
+            }
+            if (!ModelState.IsValid) // If the model state is not valid, return the view with the model to display validation errors
+            {
+                return View(model);
+            }
+            var user = new ApplicationUser // Create a new ApplicationUser object with the provided model data
+            {
+                FirstName = model.FirstName,
+                LastName = model.LastName,
+                Email = model.Email,
+                UserName = model.Email,
+                EmailConfirmed = true,
+                IsActive = true,
+                CreatedAt = DateTime.UtcNow
+            };
+            var result = await _userManager.CreateAsync(user, model.Password);
+
+            if (!result.Succeeded) // If the user creation failed, add the errors to the model state and return the view with the model to display validation errors
+            {
+                foreach (var error in result.Errors)
+                {
+                    ModelState.AddModelError(string.Empty, error.Description);
+                }
+                return View(model);
+            }
+            var roleResult = await _userManager.AddToRoleAsync(
+                user, "Administrator");
+
+            if (!roleResult.Succeeded) // If adding the user to the Administrator role failed, delete the user and add the errors to the model state, then return the view with the model to display validation errors
+            {
+                await _userManager.DeleteAsync(user);
+
+                foreach (var error  in roleResult.Errors)
+                {
+                    ModelState.AddModelError(
+                        string.Empty, error.Description);
+                }
+                return View(model);
+            }
+            TempData["Success Message"] =
+                "Administrator account created successfully. Please log in.";
+            return RedirectToAction("Login");
+        }*/
 
     }
 }
