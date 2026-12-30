@@ -7,11 +7,11 @@ using Microsoft.EntityFrameworkCore;
 namespace HomelessResourceManagement.Controllers
 {
     [Authorize(Roles = "Administrator, CaseWorker")]
-    public class ClientController : Controller
+    public class ClientsController : Controller
     {
         private readonly ApplicationDbContext _context;
 
-        public ClientController(ApplicationDbContext context)
+        public ClientsController(ApplicationDbContext context)
         {
             _context = context;
         }

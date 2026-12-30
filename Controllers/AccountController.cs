@@ -147,7 +147,7 @@ namespace HomelessResourceManagement.Controllers
 
             return View(model);
         }
-        /* Administrator setup actions UserName:TimP77@gmail.com, Password: Dragonball07!
+        // Administrator setup actions UserName:TimP77@gmail.com, Password: Dragonball07!
         [HttpGet]
         [AllowAnonymous]
         public async Task<IActionResult> SetupAdministrator()
@@ -216,7 +216,7 @@ namespace HomelessResourceManagement.Controllers
             TempData["Success Message"] =
                 "Administrator account created successfully. Please log in.";
             return RedirectToAction("Login");
-        }*/
+        }
 
     }
 }
