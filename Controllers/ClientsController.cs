@@ -64,5 +64,37 @@ namespace HomelessResourceManagement.Controllers
             }
             return View(client);
         }
+
+        public IActionResult Create()
+        {
+            return View();
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create(CreateClientViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            var client = new Client // Create a new Client object and populate its properties with the values from the CreateClientViewModel
+            {
+                FirstName = model.FirstName.Trim(),
+                LastName = model.LastName.Trim(),
+                PhoneNumber = model.PhoneNumber?.Trim(),
+                Email = model.Email?.Trim(),
+                DateCreated = DateTime.UtcNow,
+                IsActive = true
+            };
+            _context.Clients.Add(client);
+
+            await _context.SaveChangesAsync();
+
+            TempData["successMessage"] = "Client successfully created.";
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
