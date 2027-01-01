@@ -96,5 +96,54 @@ namespace HomelessResourceManagement.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        public async Task<IActionResult> Edit(int? id)
+
+        {
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            var client = await _context.Clients.FindAsync(id); // Retrieves existing client using primary key (id)
+
+            if (client == null)
+            {
+                return NotFound();
+            }
+
+            var model = new CreateClientViewModel // Reuse the CreateClientViewModel for editing, since it has the same properties as the Client model.
+            {
+                FirstName = client.FirstName,
+                LastName = client.LastName,
+                Email = client.Email,
+                PhoneNumber = client.PhoneNumber
+            };
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]  
+        public async Task<IActionResult> Edit(int id, CreateClientViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+            var client = await _context.Clients.FindAsync(id);
+            if (client == null)
+            {
+                return NotFound();
+            }
+            // Left ClientId, DateCreated, IsActive, and CaseRecords unchanged since they are not part of the edit form and should not be modified during the edit operation.
+            client.FirstName = model.FirstName.Trim();
+            client.LastName = model.LastName.Trim();
+            client.Email = model.Email?.Trim();
+            client.PhoneNumber = model.PhoneNumber?.Trim();
+            _context.Update(client);
+            await _context.SaveChangesAsync();
+            TempData["successMessage"] = "Client information successfully updated.";
+            return RedirectToAction(nameof(Details), new {id = client.ClientId});
+        }
     }
 }
